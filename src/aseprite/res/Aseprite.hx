@@ -12,8 +12,9 @@ class Aseprite extends Resource {
 	public function toAseprite() {
 		if (ase == null) {
 			if (entry.isAvailable) {
-				ase = usingConvert() ? aseprite.Aseprite.fromData(Unserializer.run(entry.getText()),
-					toImage().toTexture().capturePixels()) : aseprite.Aseprite.fromBytes(entry.getBytes());
+				ase = usingConvert()
+					? aseprite.Aseprite.fromData(Unserializer.run(entry.getText()), toImage().toTexture().capturePixels())
+					: aseprite.Aseprite.fromBytes(entry.getBytes());
 			}
 			if (ENABLE_AUTO_WATCH) watch(updateData.bind());
 		}
